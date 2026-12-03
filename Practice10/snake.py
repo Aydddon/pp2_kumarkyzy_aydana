@@ -65,7 +65,8 @@ def step(state):
     hx, hy = state["snake"][0]
     head = (hx + dx, hy + dy)
 
-    # Border/wall collision or hitting itself -> game over
+    # Border/wall collision or hitting itself  game over
+
     if head in walls or head in state["snake"]:
         state["alive"] = False
         return
@@ -109,6 +110,7 @@ while True:
     if state["alive"]:
         state["dir"] = pending_dir
         step(state)
+   
 
     draw(state)
     if not state["alive"]:
@@ -119,3 +121,10 @@ while True:
 
     pygame.display.flip()
     clock.tick(state["fps"])
+
+
+
+
+
+
+

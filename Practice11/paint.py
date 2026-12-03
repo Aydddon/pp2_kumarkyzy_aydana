@@ -29,10 +29,13 @@ def main():
     clock = pygame.time.Clock()
     font = pygame.font.SysFont("Verdana", 13)
 
+    
+
+
     # canvas keeps the finished drawing
     canvas = pygame.Surface((900, 650 - TOOLBAR_H))
     canvas.fill(WHITE)
-
+   
     # toolbar buttons (tools) and color swatches
     tool_rects = [pygame.Rect(10 + (i % 4) * 100, 8 + (i // 4) * 32, 92, 28) for i in range(len(TOOLS))]
     color_rects = {name: pygame.Rect(430 + i * 36, 20, 30, 30)
@@ -75,6 +78,17 @@ def main():
                     radius = min(50, radius + 1)
                 if event.key in (pygame.K_MINUS, pygame.K_KP_MINUS):
                     radius = max(1, radius - 1)
+                
+
+                if event.key == pygame.K_p:
+                    if event.y > 0:
+                        radius = min(radius + 1, MAX_RADIUS)
+
+                elif event.y < 0:
+                    radius = max(radius - 1, MIN_RADIUS)
+
+                
+    
 
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if event.pos[1] < TOOLBAR_H:
